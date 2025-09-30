@@ -26,13 +26,10 @@ export default new Vuex.Store({
   },
   actions: {
     login ({ commit }, { username, password }) {
-      let matchedUser = null
-      userList.map((user) => {
-        if (user.username === username && user.password === password) {
-          matchedUser = user
-        }
+      const matchedUser = userList.find((user) => {
+        return user.username === username && user.password === password
       })
-      if (matchedUser !== null) {
+      if (matchedUser !== null && matchedUser !== undefined) {
         localStorage.setItem('user', matchedUser.username)
         localStorage.setItem('loggedIn', 'true')
         commit('loginSuccess', matchedUser)

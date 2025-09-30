@@ -17,13 +17,10 @@ export const betaAccess = () => {
   if (localStorage.getItem('user') === null) {
     return false
   } else {
-    let localUser = {}
-    userList.map((user) => {
-      if (user.username === localStorage.getItem('user')) {
-        localUser = user
-      }
+    const localUser = userList.find((user) => {
+      return user.username === localStorage.getItem('user')
     })
-    return localUser.beta_access
+    return localUser ? localUser.beta_access : false
   }
 }
 
@@ -35,12 +32,9 @@ export const getCompany = () => {
   if (localStorage.getItem('user') === null) {
     return false
   } else {
-    let localUser = {}
-    userList.map((user) => {
-      if (user.username === localStorage.getItem('user')) {
-        localUser = user
-      }
+    const localUser = userList.find((user) => {
+      return user.username === localStorage.getItem('user')
     })
-    return localUser.company
+    return localUser ? localUser.company : false
   }
 }
